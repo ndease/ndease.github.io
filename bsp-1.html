@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BSP-1 · Nicholas Dease</title>
+  <meta name="description" content="BSP-1, a native macOS Doom level editor designed like minimalist retro hardware.">
+  <meta name="theme-color" content="#f3f1ec" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#131313" media="(prefers-color-scheme: dark)">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html">Nicholas Dease</a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="art.html">Art</a></li>
+          <li><a href="bsp-1.html" aria-current="page">BSP-1</a></li>
+          <li><a href="log.html">Log</a></li>
+          <li><a href="cv.html">CV</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+
+      <p class="label">Software · macOS · v0.1</p>
+      <h1>BSP-1</h1>
+      <p class="lede">A native macOS level editor for Doom, designed like a piece of minimalist hardware: matte graphite surfaces, warm off-white type, small monospaced labels, and orange used only for the selection and the primary action.</p>
+      <p>Doom's map format is a small, well-understood thing from 1993, and building for it means working inside real limits: 16-bit counts, a 64&nbsp;KB blockmap, 128 visplanes. BSP-1 tries to make those constraints visible rather than hide them, and to stay out of the way the rest of the time. It's written in Swift with SwiftUI, AppKit, and Metal, and has no dependencies.</p>
+      <p>
+        <a class="button" href="https://github.com/ndease/BSP-1">View on GitHub</a>
+      </p>
+
+      <figure class="bleed">
+        <img src="img/bsp-1/sectors.png" width="1440" height="900" alt="The BSP-1 editor window showing Doom 2's MAP01 from above. A map list runs down the left, the map is drawn in thin white lines on a dark grid in the centre, and an inspector on the right shows the selected sector's ceiling and floor heights, textures, and light level.">
+        <figcaption><b>Sectors</b>Editing DOOM2 MAP01. The inspector works on the whole selection at once; live checks sit under the map list.</figcaption>
+      </figure>
+
+      <p class="section-label">What it does</p>
+      <div class="features">
+        <div>
+          <h3>Draw</h3>
+          <p>Closed shapes become sectors. Lines across a room split it; rooms drawn off a wall join through it. Rectangles, ellipses, grids and curved walls are built in.</p>
+        </div>
+        <div>
+          <h3>3D preview</h3>
+          <p>A Metal renderer with Doom-accurate lighting, sky, sprites and animated flats. Walk or fly, with optional player collision.</p>
+        </div>
+        <div>
+          <h3>Texture in place</h3>
+          <p>Point at a wall, floor or ceiling to select, paint, slide offsets or auto-align textures across connected walls using vanilla pegging rules.</p>
+        </div>
+        <div>
+          <h3>Node builder</h3>
+          <p>Builds vanilla-compatible SEGS, SSECTORS, NODES, BLOCKMAP and REJECT on save, about 0.1&nbsp;s per map for all of DOOM and DOOM2.</p>
+        </div>
+        <div>
+          <h3>Vanilla limits</h3>
+          <p>Warns before the original engine would crash: visplane, drawseg and opening overflows (sampled across the map), oversized blockmaps, Medusa textures and more.</p>
+        </div>
+        <div>
+          <h3>Play</h3>
+          <p>One key builds the map and launches it in crispy-doom, dsda-doom, woof, chocolate-doom or GZDoom, optionally starting from the 3D camera.</p>
+        </div>
+      </div>
+
+      <figure class="bleed">
+        <img src="img/bsp-1/3d.jpg" width="1280" height="720" loading="lazy" alt="BSP-1's 3D preview of Doom 2's first level: a brown stone hall with two pillars, a stepped platform in the middle and a lit corridor beyond, with zombie soldiers standing on the steps.">
+        <figcaption><b>3D</b>The Metal preview of MAP01 from the player start, drawn in the game's own palette and lighting.</figcaption>
+      </figure>
+
+      <figure class="bleed">
+        <img src="img/bsp-1/things.png" width="1440" height="900" loading="lazy" alt="The editor in Things mode. The right-hand panel is a searchable grid of monster and item sprites, from Player 1 Start to the Cyberdemon, ready to drag onto the map.">
+        <figcaption><b>Things</b>A searchable palette of sprites, drawn from the IWAD. Drag one onto the map to place it.</figcaption>
+      </figure>
+
+      <figure class="bleed">
+        <img src="img/bsp-1/prefabs.png" width="1440" height="900" loading="lazy" alt="The Prefabs tab in the left sidebar, with line drawings of built-in pieces: a pillar, round column, raised platform, stairs, ceiling light and nukage pool. The right panel lists map statistics and the keyboard shortcuts.">
+        <figcaption><b>Prefabs</b>Built-in pieces and your own saved selections. Pasted geometry welds into the surrounding room.</figcaption>
+      </figure>
+
+      <figure>
+        <img src="img/bsp-1/find.png" width="600" height="620" loading="lazy" alt="The Find and Replace panel, with a wall texture search, upper, middle and lower toggles, and Select All and Replace All buttons.">
+        <figcaption><b>Find &amp; Replace</b>Search textures, flats, things, specials and tags with wildcards, then replace in one undoable step.</figcaption>
+      </figure>
+
+      <p class="section-label">Design notes</p>
+      <p>The interface borrows from synthesizers and test equipment rather than from other editors. Every control is a labelled module; mode buttons carry their key in small type above the name; values are scrubbed, typed, or stepped like a hardware encoder. Colour is rationed. Lines are white, the grid is barely there, and orange means “selected” or “go”, nothing else.</p>
+      <p>Under that is a simple belief: a tool for making things should be calm. It should tell you the truth about what you're making, including what will break, and otherwise be quiet.</p>
+
+      <p class="section-label">Specs</p>
+      <dl class="rows">
+        <dt>Platform</dt>
+        <dd>macOS 14 or later</dd>
+        <dt>Built with</dt>
+        <dd>Swift 6, SwiftUI, AppKit, Metal</dd>
+        <dt>Formats</dt>
+        <dd>Doom-format maps in IWADs and PWADs. Edits to an IWAD are always exported to a new PWAD.</dd>
+        <dt>Next</dt>
+        <dd>Hexen and UDMF map formats; Boom/MBF21 specials</dd>
+        <dt>License</dt>
+        <dd>GPL-3.0</dd>
+        <dt>Source</dt>
+        <dd><a href="https://github.com/ndease/BSP-1">github.com/ndease/BSP-1</a></dd>
+      </dl>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© Nicholas Dease</span>
+    </div>
+  </footer>
+</body>
+</html>
