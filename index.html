@@ -1,67 +1,93 @@
 <!doctype html>
-<html class="no-js" lang="en">
+<html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Nick's Homepage</title>
-  <meta name="description" content="">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- <meta property="og:title" content="">
-  <meta property="og:type" content="">
-  <meta property="og:url" content="">
-  <meta property="og:image" content=""> -->
-  <link rel="manifest" href="site.webmanifest">
-  <link rel="apple-touch-icon" href="icon.png">
-  <!-- Place favicon.ico in the root directory -->
-  <link rel="stylesheet" href="css/normalize.css">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+  <title>Nicholas Dease</title>
+  <meta name="description" content="Nicholas Dease: librarian, artist, and tinkerer. Digital minimalism, digital art, retro technology, and the ethics of technology.">
+  <meta name="theme-color" content="#f3f1ec" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#131313" media="(prefers-color-scheme: dark)">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<a class="visually-hidden-focusable" href="#main">Skip to main content</a>
-  <div class="container">
-    <header class="d-flex flex-wrap justify-content-center py-3 mb-4 border-bottom">
-      <a href="index.html" class="d-flex align-items-center mb-3 mb-md-0 me-md-auto link-body-emphasis text-decoration-none">
-        <span class="fs-4">Nicholas Dease</span>
-      </a>
+  <a class="skip-link" href="#main">Skip to main content</a>
 
-      <ul class="nav nav-pills">
-        <li class="nav-item"><a href="index.html" class="nav-link active" aria-current="page">Home</a></li>
-        <li class="nav-item"><a href="art.html" class="nav-link">Art</a></li>
-        <li class="nav-item"><a href="https://docs.google.com/document/d/16nQxDDXdvul0Kdj8mc06ypA1vyj58y-OELkUTub3KJU/edit?usp=sharing" target="_blank" class="nav-link">CV</a></li>
-        <li class="nav-item"><a href="log.html" class="nav-link">Log</a></li>
-      </ul>
-    </header>
-  </div>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html">Nicholas Dease</a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="art.html">Art</a></li>
+          <li><a href="bsp-1.html">BSP-1</a></li>
+          <li><a href="log.html">Log</a></li>
+          <li><a href="cv.html">CV</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
 
   <main id="main">
-  <div class="container">  
-<div class="row">
-    <div class="col-md-7 pt-5">
-  <h1>Hello, I'm Nick</h1>
-  <p class="pb-5">I'm a librarian, artist, and tinkerer. My research interests are user experience (UX), minimalist computing, ethics of technology, game design, and digital art. I'm currently the Film & Humanities Librarian at the <a href="https://www.richmond.edu/">University of Richmond</a>.</p>
-    <div class="bg-body-tertiary p-5 rounded">
-  <h2>Contact</h2>
-  <ul>
-    <li>Email: <a style="color:#0260ED;" href="mailto:nick.dease@richmond.edu">nick.dease@richmond.edu</a></li>
-    <li>Github: <a href="https://github.com/ndease">github.com/ndease</a></li>
-    <li>ORCID: <a href="https://orcid.org/0000-0001-8552-2761">0000-0001-8552-2761</a></li>
-  </ul>
-  
-  </div>
-  </div>
-  <div class="col-md-5 p-5">
-    <img style="border-radius:50%; width:300px; margin:auto; margin-top:2em; display:block;" alt="a cartoon illustration of me smiling. I have brown hair wrapped up in a bun and a short goatee" src="img/me.jpg">
-  </div>
+    <div class="wrap">
 
-</div>
-</div>
-<div class="container">
-</div>
-</main>
-  <script src="js/vendor/modernizr-3.11.7.min.js"></script>
-  <script src="js/app.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+      <section class="intro">
+        <div>
+          <p class="label">Librarian · Artist · Tinkerer</p>
+          <h1>Hello, I'm Nick.</h1>
+          <p class="lede">I think about what it means to live well with technology, and I like to build small, quiet tools that do one thing carefully.</p>
+          <p>I'm the Film &amp; Humanities Librarian at the <a href="https://www.richmond.edu/">University of Richmond</a>, where I also teach a first-year seminar on new media, cyberpunk, and digital art. Before that I spent five years designing library websites at Pratt Institute.</p>
+        </div>
+        <img class="portrait" src="img/me.jpg" width="120" height="120" alt="A cartoon illustration of me smiling. I have brown hair wrapped up in a bun and a short goatee.">
+      </section>
+
+      <p class="section-label">Interests</p>
+      <ul class="tags">
+        <li>Digital minimalism</li>
+        <li>Digital art</li>
+        <li>Retro technology</li>
+        <li>Ethics of technology</li>
+        <li>Minimal computing</li>
+        <li>User experience</li>
+        <li>Game design</li>
+      </ul>
+      <p class="muted">Lately that means slower, smaller software; old machines and the constraints that made them interesting; art made with game engines and pixels; and asking who a piece of technology really serves.</p>
+
+      <p class="section-label">Work</p>
+      <ul class="index">
+        <li>
+          <a href="bsp-1.html">BSP-1 <span class="desc">A native macOS Doom level editor with a retro hardware look.</span></a>
+          <span class="meta">Software</span>
+        </li>
+        <li>
+          <a href="art.html">Artwork <span class="desc">Noumena, A Record of Human Error, digital paintings.</span></a>
+          <span class="meta">Art</span>
+        </li>
+        <li>
+          <a href="log.html">Reading log <span class="desc">What I've been reading, and links worth keeping.</span></a>
+          <span class="meta">Notes</span>
+        </li>
+        <li>
+          <a href="cv.html">Curriculum vitae <span class="desc">Teaching, publications, presentations, and service.</span></a>
+          <span class="meta">CV</span>
+        </li>
+      </ul>
+
+      <p class="section-label">Contact</p>
+      <dl class="rows">
+        <dt>Email</dt>
+        <dd><a href="mailto:nick.dease@richmond.edu">nick.dease@richmond.edu</a></dd>
+        <dt>GitHub</dt>
+        <dd><a href="https://github.com/ndease">github.com/ndease</a></dd>
+        <dt>ORCID</dt>
+        <dd><a href="https://orcid.org/0000-0001-8552-2761">0000-0001-8552-2761</a></dd>
+      </dl>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© Nicholas Dease</span>
+    </div>
+  </footer>
 </body>
-
 </html>
-
