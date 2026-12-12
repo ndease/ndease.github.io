@@ -466,3 +466,39 @@ blockquote {
   font-size: 0.98rem;
 }
 blockquote p:last-child { margin-bottom: 0; }
+
+/* ---------- Projects ---------- */
+
+.back {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  margin: 0 0 2rem;
+}
+.back a { text-decoration: none; color: var(--muted); }
+.back a:hover { color: var(--accent); }
+
+.projects { display: grid; gap: 3rem; margin: 2.5rem 0 0; }
+.project { display: block; text-decoration: none; }
+.project img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top left;
+  border: 1px solid var(--rule);
+  background: var(--paper-2);
+  transition: opacity 0.2s;
+}
+.project:hover { color: inherit; }
+.project:hover img { opacity: 0.88; }
+.project .label { display: block; margin: 1rem 0 0.35rem; }
+.project h2 { margin: 0 0 0.4rem; font-size: 1.25rem; }
+.project:hover h2 { color: var(--accent); }
+.project p { margin: 0; color: var(--muted); }
+
+/* Screenshot grids; .pixel keeps low-resolution captures crisp */
+.shots { display: grid; gap: 1.5rem; margin-top: 2rem; margin-bottom: 2rem; }
+.shots figure { margin: 0; }
+@media (min-width: 640px) { .shots { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 960px) { .shots { grid-template-columns: repeat(3, 1fr); } }
+.pixel img, img.pixel { image-rendering: pixelated; background: #000; }

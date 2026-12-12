@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PocketAngband · Nicholas Dease</title>
+  <meta name="description" content="PocketAngband: Angband 4.2 on the Analogue Pocket, with controls designed for a handheld.">
+  <meta name="theme-color" content="#f3f1ec" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#131313" media="(prefers-color-scheme: dark)">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html">Nicholas Dease</a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="art.html">Art</a></li>
+          <li><a href="projects.html" aria-current="page">Projects</a></li>
+          <li><a href="log.html">Log</a></li>
+          <li><a href="cv.html">CV</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+
+      <p class="back"><a href="projects.html">← Projects</a></p>
+      <p class="label">Analogue Pocket · openfpgaOS · v0.1.0</p>
+      <h1>PocketAngband</h1>
+      <p class="lede"><a href="https://rephial.org">Angband</a> 4.2, the classic roguelike, on the Analogue Pocket, with controls designed for the handheld's twelve buttons instead of a keyboard squeezed onto them.</p>
+      <p>Angband dates back to 1990 and was built for a full keyboard: almost every key is a command. The Pocket has a D-pad and eight buttons. PocketAngband runs Angband, unmodified, as a program on <a href="https://github.com/openfpgaOS">openfpgaOS</a>, a small operating system running on a RISC-V soft CPU inside the Pocket's FPGA. On top of that it adds a control system that works out what the game is asking for and gives each button the meaning that fits.</p>
+      <p>
+        <a class="button" href="https://github.com/ndease/PocketAngband/releases/tag/v0.1.0">Download v0.1.0</a>
+        <a class="button ghost" href="https://github.com/ndease/PocketAngband">View on GitHub</a>
+      </p>
+
+      <figure class="bleed pixel">
+        <img src="img/pocketangband/map.png" width="640" height="480" alt="A dungeon room drawn in text characters on a black 320 by 240 screen. Character stats run down the left, and the hint bar at the bottom reads: A Wait, B plus Run, X Wheel, Y Inven, R Fire, L More, St Menu, Se Zoom.">
+        <figcaption><b>Map</b>The text view at 320×240. The hint bar along the bottom always shows what each button does right now.</figcaption>
+      </figure>
+
+      <p class="section-label">How it plays</p>
+      <div class="features">
+        <div>
+          <h3>Context decides</h3>
+          <p>Each button does the natural thing for whatever Angband is waiting for: a command, a direction, an item, yes/no, text or a menu.</p>
+        </div>
+        <div>
+          <h3>One grammar</h3>
+          <p>A always does it, B always backs out, the D-pad moves. Every screen keeps these, so there are no chords to memorize.</p>
+        </div>
+        <div>
+          <h3>Smart action</h3>
+          <p>On the map, A does the likely thing: take the stairs, pick up, fire, rest or wait. The hint bar says which before you press it.</p>
+        </div>
+        <div>
+          <h3>Quick wheel</h3>
+          <p>X opens a wheel whose first page adapts to the moment: healing when you're hurt, escapes when you're in danger, food when you're hungry.</p>
+        </div>
+        <div>
+          <h3>Nothing hidden</h3>
+          <p>L is a shift key for a second layer, Start opens Angband's full command menu, and Select brings up an on-screen keyboard. Every command is still there.</p>
+        </div>
+        <div>
+          <h3>Five views</h3>
+          <p>Select cycles the map between text at three sizes, Angband's original 8×8 tiles and Adam Bolt's 16×16 tiles. Hold it for the full map.</p>
+        </div>
+      </div>
+
+      <div class="shots bleed">
+        <figure class="pixel">
+          <img src="img/pocketangband/tiles.png" width="640" height="480" loading="lazy" alt="The same dungeon drawn with Adam Bolt's 16 by 16 graphical tiles: grey stone walls and a small armored warrior figure.">
+          <figcaption><b>Tiles</b>Adam Bolt's 16×16 tileset, one press of Select away.</figcaption>
+        </figure>
+        <figure class="pixel">
+          <img src="img/pocketangband/wheel.png" width="640" height="480" loading="lazy" alt="The quick wheel over the map: a 3 by 3 grid of large buttons labelled Read Word of Recall, Monsters, Repeat, Look and Map, under the heading Suggested 1 of 4.">
+          <figcaption><b>Quick wheel</b>The Suggested page offers what the situation calls for.</figcaption>
+        </figure>
+        <figure class="pixel">
+          <img src="img/pocketangband/look.png" width="640" height="480" loading="lazy" alt="Look mode in tile view: a yellow box around the player in a stone room, with the hint bar showing Move, Select, Next and Previous, Recall, Player, Travel and Done.">
+          <figcaption><b>Targeting</b>Look and aim mode, with its own set of button meanings.</figcaption>
+        </figure>
+      </div>
+
+      <p class="section-label">Under the hood</p>
+      <p>Getting Angband onto the Pocket meant finding it a CPU first. The Pocket runs FPGA cores, not programs, and the obvious routes didn't work: retro console cores have far too little memory (Angband needs about 9&nbsp;MB, a Game Boy Advance has 288&nbsp;KB), and a PC core won't fit the chip. openfpgaOS provides a 95&nbsp;MHz RISC-V processor with 64&nbsp;MB of memory, nonvolatile save slots, and a fixed 320×240 screen. Fitting Angband's 80-column terminal into that meant a custom 3×5 pixel font, which turned out to be readable.</p>
+      <p>The control system is plain C with unit tests, and a desktop simulator with the same screen and only the Pocket's buttons makes it possible to develop and script UI checks without the hardware.</p>
+
+      <p class="section-label">Specs</p>
+      <dl class="rows">
+        <dt>Platform</dt>
+        <dd>Analogue Pocket, on openfpgaOS (included in the release)</dd>
+        <dt>Game</dt>
+        <dd>Angband 4.2.5, unmodified</dd>
+        <dt>Screen</dt>
+        <dd>320×240; 80×29 terminal with a custom 3×5 font</dd>
+        <dt>Install</dt>
+        <dd>Unzip the release onto the SD card's root and start Angband from Cores. Saves go to the SD card.</dd>
+        <dt>Simulator</dt>
+        <dd>SDL2 on macOS and Linux, for development</dd>
+        <dt>License</dt>
+        <dd>GPL v2 or the Angband licence; the Pocket build is under the Angband licence</dd>
+        <dt>Source</dt>
+        <dd><a href="https://github.com/ndease/PocketAngband">github.com/ndease/PocketAngband</a></dd>
+      </dl>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© Nicholas Dease</span>
+    </div>
+  </footer>
+</body>
+</html>
