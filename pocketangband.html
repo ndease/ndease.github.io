@@ -30,12 +30,12 @@
     <div class="wrap">
 
       <p class="back"><a href="projects.html">← Projects</a></p>
-      <p class="label">Analogue Pocket · openfpgaOS · v0.1.0</p>
+      <p class="label">Analogue Pocket · openfpgaOS · v0.1.1</p>
       <h1>PocketAngband</h1>
       <p class="lede"><a href="https://rephial.org">Angband</a> 4.2, the classic roguelike, on the Analogue Pocket, with controls designed for the handheld's twelve buttons instead of a keyboard squeezed onto them.</p>
       <p>Angband dates back to 1990 and was built for a full keyboard: almost every key is a command. The Pocket has a D-pad and eight buttons. PocketAngband runs Angband, unmodified, as a program on <a href="https://github.com/openfpgaOS">openfpgaOS</a>, a small operating system running on a RISC-V soft CPU inside the Pocket's FPGA. On top of that it adds a control system that works out what the game is asking for and gives each button the meaning that fits.</p>
       <p>
-        <a class="button" href="https://github.com/ndease/PocketAngband/releases/tag/v0.1.0">Download v0.1.0</a>
+        <a class="button" href="https://github.com/ndease/PocketAngband/releases/tag/v0.1.1">Download v0.1.1</a>
         <a class="button ghost" href="https://github.com/ndease/PocketAngband">View on GitHub</a>
       </p>
 
@@ -90,6 +90,18 @@
       <p class="section-label">Under the hood</p>
       <p>Getting Angband onto the Pocket meant finding it a CPU first. The Pocket runs FPGA cores, not programs, and the obvious routes didn't work: retro console cores have far too little memory (Angband needs about 9&nbsp;MB, a Game Boy Advance has 288&nbsp;KB), and a PC core won't fit the chip. openfpgaOS provides a 95&nbsp;MHz RISC-V processor with 64&nbsp;MB of memory, nonvolatile save slots, and a fixed 320×240 screen. Fitting Angband's 80-column terminal into that meant a custom 3×5 pixel font, which turned out to be readable.</p>
       <p>The control system is plain C with unit tests, and a desktop simulator with the same screen and only the Pocket's buttons makes it possible to develop and script UI checks without the hardware.</p>
+
+      <p class="section-label">Releases</p>
+      <div class="entry">
+        <h3><a href="https://github.com/ndease/PocketAngband/releases/tag/v0.1.1">0.1.1</a></h3>
+        <p class="when">December 13, 2026 · Latest</p>
+        <p>The core's folder is now <code>Cores/ndease.angband</code>, matching its <code>core.json</code>, so the openFPGA library can list it. The game itself is unchanged. If you installed 0.1.0, unzip this over it as usual; your save is not affected.</p>
+      </div>
+      <div class="entry">
+        <h3><a href="https://github.com/ndease/PocketAngband/releases/tag/v0.1.0">0.1.0</a></h3>
+        <p class="when">December 12, 2026</p>
+        <p>First release: complete and playable, tested on one Pocket.</p>
+      </div>
 
       <p class="section-label">Specs</p>
       <dl class="rows">
