@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PocketNetHack · Nicholas Dease</title>
+  <meta name="description" content="PocketNetHack: NetHack 5.0 on the Analogue Pocket, with controls designed for a handheld.">
+  <meta name="theme-color" content="#f3f1ec" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#131313" media="(prefers-color-scheme: dark)">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html">Nicholas Dease</a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="art.html">Art</a></li>
+          <li><a href="projects.html" aria-current="page">Projects</a></li>
+          <li><a href="log.html">Log</a></li>
+          <li><a href="cv.html">CV</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+
+      <p class="back"><a href="projects.html">← Projects</a></p>
+      <p class="label">Analogue Pocket · openfpgaOS · v0.1.0</p>
+      <h1>PocketNetHack</h1>
+      <p class="lede"><a href="https://www.nethack.org">NetHack</a> 5.0 on the Analogue Pocket, with controls designed for the handheld's twelve buttons. It's built the same way as <a href="pocketangband.html">PocketAngband</a> and shares its platform layer.</p>
+      <p>NetHack has been in development since 1987 and, like Angband, assumes a full keyboard: nearly every key does something, and many do something different with Shift or Control. PocketNetHack runs NetHack, unmodified, as a program on <a href="https://github.com/openfpgaOS">openfpgaOS</a>, and puts a control system on top that works out what the game is asking for: a command, a map position, a direction, an item, yes/no, text or a menu.</p>
+      <p>
+        <a class="button" href="https://github.com/ndease/PocketNetHack/releases/tag/v0.1.0">Download v0.1.0</a>
+        <a class="button ghost" href="https://github.com/ndease/PocketNetHack">View on GitHub</a>
+      </p>
+
+      <figure class="bleed pixel">
+        <img src="img/pocketnethack/tiles.png" width="640" height="480" alt="NetHack's tutorial level drawn with its own graphical tiles on a 320 by 240 screen: a blue-grey stone room with the player highlighted, a status line, a message log and a hint bar of button meanings at the bottom.">
+        <figcaption><b>Tiles</b>NetHack's own 16×16 tiles. The hint bar along the bottom always shows what each button does right now.</figcaption>
+      </figure>
+
+      <p class="section-label">How it plays</p>
+      <div class="features">
+        <div>
+          <h3>One grammar</h3>
+          <p>A always does it, B always backs out, the D-pad moves. Every prompt and menu keeps these.</p>
+        </div>
+        <div>
+          <h3>Smart action</h3>
+          <p>On the map, A takes the stairs, picks up what's underfoot, or otherwise searches. The hint bar names it first.</p>
+        </div>
+        <div>
+          <h3>Right now</h3>
+          <p>X opens the actions menu, topped by what the moment calls for: pray when HP is low, eat when hungry, the actions for a fountain, altar or throne you're standing on.</p>
+        </div>
+        <div>
+          <h3>Nothing hidden</h3>
+          <p>Start lists every extended command NetHack has, L is a shift key for a second layer, and Select opens an on-screen keyboard in any prompt.</p>
+        </div>
+        <div>
+          <h3>Five zooms</h3>
+          <p>Select cycles the map from letters small enough to show the whole level, up through larger letters, to NetHack's own tiles at two sizes.</p>
+        </div>
+        <div>
+          <h3>Saves itself</h3>
+          <p>A checkpoint on every level change and after a few idle seconds. After a power-off, the game picks up from the checkpoint without asking.</p>
+        </div>
+      </div>
+
+      <div class="shots bleed">
+        <figure class="pixel">
+          <img src="img/pocketnethack/letters.png" width="640" height="480" loading="lazy" alt="The same room drawn in classic NetHack text characters at a larger zoom, with the player as a highlighted at sign.">
+          <figcaption><b>Letters</b>The classic text map, at one of three letter sizes.</figcaption>
+        </figure>
+        <figure class="pixel">
+          <img src="img/pocketnethack/actions.png" width="640" height="480" loading="lazy" alt="The actions menu titled Do what?, a lettered list from Eat, Quaff a potion and Read down to Character overview and Save and quit.">
+          <figcaption><b>Actions</b>The X menu: every common action, always in the same order.</figcaption>
+        </figure>
+        <figure class="pixel">
+          <img src="img/pocketnethack/keyboard.png" width="640" height="480" loading="lazy" alt="An on-screen keyboard grid of letters, numbers and symbols above the prompt Who are you?, with the name dig typed in.">
+          <figcaption><b>Keyboard</b>Naming a character. Select brings this up in any prompt.</figcaption>
+        </figure>
+      </div>
+
+      <p class="section-label">Under the hood</p>
+      <p>PocketNetHack runs on the same openfpgaOS setup as PocketAngband: a 95&nbsp;MHz RISC-V processor running in the Pocket's FPGA, with 64&nbsp;MB of memory and a fixed 320×240 screen. NetHack's files live in a RAM file system, and saves are compressed with zlib before they go to the card.</p>
+      <p>The “Right now” section suggests actions, never items. Most NetHack items are unidentified, so the port can't tell a healing potion from a harmful one, and it doesn't pretend to.</p>
+      <p>The Pocket's save slot holds 256&nbsp;KB. Measured in the simulator, a save with every level of every branch comes to about 157&nbsp;KB, so a full game should fit, though nobody has played one through on the Pocket yet. If a save ever outgrows the slot, the game says so on screen.</p>
+
+      <p class="section-label">Releases</p>
+      <div class="entry">
+        <h3><a href="https://github.com/ndease/PocketNetHack/releases/tag/v0.1.0">0.1.0</a></h3>
+        <p class="when">December 14, 2026 · Latest</p>
+        <p>First release: playable on the Pocket, with tiles, the “Right now” actions menu, travel, a coloured status line and automatic checkpoints. Turn speed on busy levels and memory over a long game haven't been measured on the Pocket yet.</p>
+      </div>
+
+      <p class="section-label">Specs</p>
+      <dl class="rows">
+        <dt>Platform</dt>
+        <dd>Analogue Pocket, on openfpgaOS (included in the release)</dd>
+        <dt>Game</dt>
+        <dd>NetHack 5.0.0, unmodified</dd>
+        <dt>Screen</dt>
+        <dd>320×240; letters at three sizes, NetHack's tiles at two</dd>
+        <dt>Install</dt>
+        <dd>Unzip the release onto the SD card's root, merging its folders with the ones already there. Saves go to the SD card.</dd>
+        <dt>Simulator</dt>
+        <dd>SDL2 on macOS and Linux, for development</dd>
+        <dt>License</dt>
+        <dd>NetHack General Public License</dd>
+        <dt>Source</dt>
+        <dd><a href="https://github.com/ndease/PocketNetHack">github.com/ndease/PocketNetHack</a></dd>
+      </dl>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© Nicholas Dease</span>
+    </div>
+  </footer>
+</body>
+</html>
