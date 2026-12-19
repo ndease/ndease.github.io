@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BSP-1 Web · Nicholas Dease</title>
+  <meta name="description" content="BSP-1 Web: the BSP-1 Doom level editor in the browser, built from the same Swift engine compiled to WebAssembly.">
+  <meta name="theme-color" content="#f3f1ec" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#131313" media="(prefers-color-scheme: dark)">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html">Nicholas Dease</a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="art.html">Art</a></li>
+          <li><a href="projects.html" aria-current="page">Projects</a></li>
+          <li><a href="log.html">Log</a></li>
+          <li><a href="cv.html">CV</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+
+      <p class="back"><a href="projects.html">← Projects</a></p>
+      <p class="label">Web · WebAssembly · Runs in your browser</p>
+      <h1>BSP-1 Web</h1>
+      <p class="lede"><a href="bsp-1.html">BSP-1</a>, the Doom level editor, in the browser. Nothing to install: open a WAD, edit, play-test, and download the result.</p>
+      <p>The editing engine is BSP-1's own Swift code, compiled to WebAssembly. Only the interface is new: TypeScript with Preact, a 2D canvas for the map and WebGL2 for the 3D view. So a fix or feature added to the Mac app reaches the web version with a rebuild, and both run the same node builder, checks and editing operations.</p>
+      <p>
+        <a class="button" href="https://ndease.github.io/BSP-web/">Open the editor</a>
+        <a class="button ghost" href="https://github.com/ndease/BSP-web">View on GitHub</a>
+      </p>
+
+      <figure class="bleed">
+        <img src="img/bsp-web/sectors.png" width="1440" height="900" alt="BSP-1 Web in a browser window showing Doom 2's MAP01 from above in thin white lines on a dark grid. A sector is selected in orange, and the panel on the right shows its floor and ceiling textures, heights, light level and type.">
+        <figcaption><b>Sectors</b>Editing DOOM2 MAP01 in the browser, with the same inspector and live checks as the Mac app.</figcaption>
+      </figure>
+
+      <p class="section-label">What it does</p>
+      <div class="features">
+        <div>
+          <h3>Same engine</h3>
+          <p>WAD reading and writing, the node builder, map checks and editing operations all come from BSP-1, unchanged.</p>
+        </div>
+        <div>
+          <h3>Play-test in the page</h3>
+          <p>PLAY builds the nodes and runs your map in Dwasm, a browser build of PrBoom+, in an overlay. Start from the 3D camera or any spot on the map.</p>
+        </div>
+        <div>
+          <h3>Bring your own IWAD</h3>
+          <p>Use the free Freedoom, or your own DOOM.WAD or DOOM2.WAD for textures and play-testing. Files stay in your browser; nothing is uploaded.</p>
+        </div>
+        <div>
+          <h3>3D view</h3>
+          <p>A WebGL2 preview with walk and fly modes, texture painting and alignment, next to the Things palette.</p>
+        </div>
+        <div>
+          <h3>Prefabs</h3>
+          <p>BSP-1's built-in pieces plus your own, kept in the browser. Export them as JSON, or import prefabs saved by the Mac app.</p>
+        </div>
+        <div>
+          <h3>Free software</h3>
+          <p>GPL-3.0, like BSP-1. A static site you can host anywhere.</p>
+        </div>
+      </div>
+
+      <figure class="bleed">
+        <img src="img/bsp-web/play.jpg" width="1440" height="900" loading="lazy" alt="Doom 2's first level running inside the editor's play-test overlay: the player's pistol and status bar at the bottom, and a bar across the top reading Playing MAP01 DOOM2.WAD with a Back to Editor button.">
+        <figcaption><b>Play</b>Play-testing MAP01 without leaving the page. BACK TO EDITOR returns to where you were.</figcaption>
+      </figure>
+
+      <figure class="bleed">
+        <img src="img/bsp-web/3d.jpg" width="1440" height="900" loading="lazy" alt="The editor's 3D view of MAP01: a stone hall with pillars and a stepped platform, with a grid of monster sprites in the Things panel on the right.">
+        <figcaption><b>3D</b>The WebGL2 preview from the player start, with the Things palette open.</figcaption>
+      </figure>
+
+      <figure>
+        <img src="img/bsp-web/welcome.png" width="1440" height="900" loading="lazy" alt="The editor's welcome card: Doom level editor, Drop a WAD anywhere, with buttons for Open WAD, Use my IWAD and Use Freedoom.">
+        <figcaption><b>Start</b>Drop a WAD anywhere, choose an IWAD, or start with an empty room.</figcaption>
+      </figure>
+
+      <p class="section-label">Specs</p>
+      <dl class="rows">
+        <dt>Runs in</dt>
+        <dd>A modern browser with WebAssembly and WebGL2</dd>
+        <dt>Built with</dt>
+        <dd>Swift (BSP-1's BSPCore) compiled to WebAssembly; TypeScript, Preact, WebGL2</dd>
+        <dt>Play-test</dt>
+        <dd>Dwasm (PrBoom+ for the browser), with Freedoom: Phase 2 built in</dd>
+        <dt>Formats</dt>
+        <dd>Doom-format maps in IWADs and PWADs; Save downloads the WAD</dd>
+        <dt>License</dt>
+        <dd>GPL-3.0</dd>
+        <dt>Open</dt>
+        <dd><a href="https://ndease.github.io/BSP-web/">ndease.github.io/BSP-web</a></dd>
+        <dt>Source</dt>
+        <dd><a href="https://github.com/ndease/BSP-web">github.com/ndease/BSP-web</a></dd>
+      </dl>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© Nicholas Dease</span>
+    </div>
+  </footer>
+</body>
+</html>
