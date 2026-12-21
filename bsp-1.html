@@ -30,16 +30,15 @@
     <div class="wrap">
 
       <p class="back"><a href="projects.html">← Projects</a></p>
-      <p class="label">Software · macOS · v0.1</p>
+      <p class="label">Software · macOS &amp; web · v0.1</p>
       <h1>BSP-1</h1>
-      <p class="lede">A native macOS level editor for Doom, designed like a piece of minimalist hardware: matte graphite surfaces, warm off-white type, small monospaced labels, and orange used only for the selection and the primary action.</p>
+      <p class="lede">A level editor for Doom, native on the Mac and also in your browser, designed like a piece of minimalist hardware: matte graphite surfaces, warm off-white type, small monospaced labels, and orange used only for the selection and the primary action.</p>
       <p>Doom's map format is a small, well-understood thing from 1993, and building for it means working inside real limits: 16-bit counts, a 64&nbsp;KB blockmap, 128 visplanes. BSP-1 tries to make those constraints visible rather than hide them, and to stay out of the way the rest of the time. It's written in Swift with SwiftUI, AppKit, and Metal, and has no dependencies.</p>
       <p>
-        <a class="button" href="https://github.com/ndease/BSP-1">View on GitHub</a>
-        <a class="button ghost" href="https://ndease.github.io/BSP-web/">Open in your browser</a>
+        <a class="button" href="https://ndease.github.io/BSP-web/">Open in your browser</a>
+        <a class="button ghost" href="https://github.com/ndease/BSP-1">View on GitHub</a>
       </p>
-      <p class="muted">No Mac? <a href="bsp-web.html">BSP-1 Web</a> runs the same editing engine in the browser.
-      </p>
+      <p class="muted">No Mac? The <a href="#web">web version</a> runs the same editing engine in any modern browser, with nothing to install.</p>
 
       <figure class="bleed">
         <img src="img/bsp-1/sectors.png" width="1440" height="900" alt="The BSP-1 editor window showing Doom 2's MAP01 from above. A map list runs down the left, the map is drawn in thin white lines on a dark grid in the centre, and an inspector on the right shows the selected sector's ceiling and floor heights, textures, and light level.">
@@ -94,6 +93,42 @@
         <figcaption><b>Find &amp; Replace</b>Search textures, flats, things, specials and tags with wildcards, then replace in one undoable step.</figcaption>
       </figure>
 
+      <p class="section-label" id="web">In the browser</p>
+      <h2>BSP-1 Web</h2>
+      <p>The web version runs BSP-1's own Swift engine, compiled to WebAssembly. Only the interface is new: TypeScript with Preact, a 2D canvas for the map and WebGL2 for the 3D view. WAD reading and writing, the node builder, the checks and the editing operations are the same code as the Mac app, so a fix in one reaches the other with a rebuild.</p>
+      <div class="features">
+        <div>
+          <h3>Play-test in the page</h3>
+          <p>PLAY builds the nodes and runs your map in Dwasm, a browser build of PrBoom+, in an overlay. Start from the 3D camera or any spot on the map.</p>
+        </div>
+        <div>
+          <h3>Bring your own IWAD</h3>
+          <p>Use the free Freedoom, or your own DOOM.WAD or DOOM2.WAD for textures and play-testing. Files stay in your browser; nothing is uploaded.</p>
+        </div>
+        <div>
+          <h3>Prefabs travel</h3>
+          <p>Your prefabs are kept in the browser. Export them as JSON, or import prefabs saved by the Mac app.</p>
+        </div>
+        <div>
+          <h3>Save as a download</h3>
+          <p>Open a WAD by dropping it on the page; Save downloads the edited WAD. The whole editor is a static site.</p>
+        </div>
+      </div>
+      <p>
+        <a class="button" href="https://ndease.github.io/BSP-web/">Open the editor</a>
+        <a class="button ghost" href="https://github.com/ndease/BSP-web">Web source on GitHub</a>
+      </p>
+
+      <figure class="bleed">
+        <img src="img/bsp-web/play.jpg" width="1440" height="900" loading="lazy" alt="Doom 2's first level running inside the web editor's play-test overlay: the player's pistol and status bar at the bottom, and a bar across the top reading Playing MAP01 DOOM2.WAD with a Back to Editor button.">
+        <figcaption><b>Play</b>Play-testing MAP01 without leaving the page. BACK TO EDITOR returns to where you were.</figcaption>
+      </figure>
+
+      <figure>
+        <img src="img/bsp-web/welcome.png" width="1440" height="900" loading="lazy" alt="The web editor's welcome card: Doom level editor, Drop a WAD anywhere, with buttons for Open WAD, Use my IWAD and Use Freedoom.">
+        <figcaption><b>Start</b>Drop a WAD anywhere, choose an IWAD, or start with an empty room.</figcaption>
+      </figure>
+
       <p class="section-label">Design notes</p>
       <p>The interface borrows from synthesizers and test equipment rather than from other editors. Every control is a labelled module; mode buttons carry their key in small type above the name; values are scrubbed, typed, or stepped like a hardware encoder. Colour is rationed. Lines are white, the grid is barely there, and orange means “selected” or “go”, nothing else.</p>
       <p>Under that is a simple belief: a tool for making things should be calm. It should tell you the truth about what you're making, including what will break, and otherwise be quiet.</p>
@@ -101,17 +136,19 @@
       <p class="section-label">Specs</p>
       <dl class="rows">
         <dt>Platform</dt>
-        <dd>macOS 14 or later</dd>
+        <dd>macOS 14 or later; any modern browser with WebAssembly and WebGL2</dd>
         <dt>Built with</dt>
-        <dd>Swift 6, SwiftUI, AppKit, Metal</dd>
+        <dd>Mac: Swift 6, SwiftUI, AppKit, Metal. Web: the same Swift core compiled to WebAssembly, with TypeScript, Preact and WebGL2</dd>
         <dt>Formats</dt>
         <dd>Doom-format maps in IWADs and PWADs. Edits to an IWAD are always exported to a new PWAD.</dd>
         <dt>Next</dt>
         <dd>Hexen and UDMF map formats; Boom/MBF21 specials</dd>
         <dt>License</dt>
         <dd>GPL-3.0</dd>
+        <dt>Open</dt>
+        <dd><a href="https://ndease.github.io/BSP-web/">ndease.github.io/BSP-web</a></dd>
         <dt>Source</dt>
-        <dd><a href="https://github.com/ndease/BSP-1">github.com/ndease/BSP-1</a></dd>
+        <dd><a href="https://github.com/ndease/BSP-1">github.com/ndease/BSP-1</a> (Mac)<br><a href="https://github.com/ndease/BSP-web">github.com/ndease/BSP-web</a> (web)</dd>
       </dl>
 
     </div>
